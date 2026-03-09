@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --login-background: #fff6ef;
+  --login-foreground: #171717;
+  --button-background: #fde2cf;
+}
+
+.dashboardcolor {
+  background: linear-gradient(
+    to bottom right,
+    white,
+    rgba(255, 225, 210, 0.6),
+    rgba(255, 145, 102, 0.2)
+  );
+}
+
+.dashboardContainer {
+  background-color: white; /* A soft, warm peach */
+}
+
+.dashboardcard {
+  background-color: #fff;
+  transition: background-color 300ms cubic-bezier(0.6, 0.04, 0.98, 0.335);
+  cursor: pointer;
+}
+.dashboardcard:hover {
+  background-color: #fef8f4;
+}

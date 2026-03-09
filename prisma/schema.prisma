@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Vendor {
+  id                    String           @id @default(uuid())
+  email                 String           @unique
+  password              String
+  gstNumber             String?          @unique
+  gst                   GST?             @relation("VendorGst")
+  gstAddress            String?
+  gstFileUrl            String?
+  name                  String?
+  orgName               String?
+  designation           String?
+  mobileNumber          String?          @unique
+  panNumber             String?          @unique
+  panFileUrl            String?
+  currentLevel          Int              @default(1)
+  approvals             Approval[]       
+  status                ApprovalStatus   @default(PENDING)
+  forcePasswordChange   Boolean          @default(true)
+  blocklisted           Boolean          @default(false)
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+  bankDetails           BankDetails?     @relation("VendorBankDetails")
+  companyDetails        CompanyDetails?  @relation("VendorCompanyDetails")
+  businessDetails       BusinessDetails? @relation("VendorBusinessDetails")
+
+  @@index([email])
+  @@index([gstNumber])
+  @@index([panNumber])
+  @@index([mobileNumber])
+}
+
+model BankDetails {
+  id                    String   @id @default(uuid())
+  vendorId              String   @unique
+  vendor                Vendor   @relation("VendorBankDetails", fields: [vendorId], references: [id], onDelete: Cascade)
+  accountNumber         String?  @unique
+  ifscCode              String?
+  bankName              String?
+  bankHolderName        String?
+  bankState             String?
+  bankAddress           String?
+  bankBranch            String?
+  micrCode              String?
+  canceledChequeFileUrl String?
+  msmeNumber            String?  @unique
+  msmeFileUrl           String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([accountNumber])
+  @@index([msmeNumber])
+}
+
+model CompanyDetails {
+  id              String   @id @default(uuid())
+  vendorId        String   @unique
+  vendor          Vendor   @relation("VendorCompanyDetails", fields: [vendorId], references: [id], onDelete: Cascade)
+  streetAddress   String?
+  address1        String?
+  address2        String?
+  address3        String?
+  country         String?
+  stateAndCity    String?
+  zipCode         String?
+  phoneNumber     String?  // Mirrors Vendor.mobileNumber
+  website         String?
+  paymentMethods  String?
+  cinNumber       String?
+  email           String?  // Mirrors Vendor.email
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([email])
+}
+
+model BusinessDetails {
+  id                  String       @id @default(uuid())
+  vendorId            String       @unique
+  vendor              Vendor       @relation("VendorBusinessDetails", fields: [vendorId], references: [id], onDelete: Cascade)
+  companyFoundedYear  String?
+  directorName        String?
+  nameOfBusiness      String?
+  businessType        String?
+  otherGroupCompanies String?
+  msmeType            String?
+  msmeNumber          String?      // References BankDetails.msmeNumber
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  @@index([msmeNumber])
+}
+
+model Admin {
+  id                  String   @id @default(uuid())
+  email               String   @unique
+  password            String
+  name                String?
+  designation         String
+  phoneNumber         String   @unique
+  officeAddress      String?
+  forcePasswordChange Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Approver {
+  id          String       @id @default(uuid())
+  email       String
+  name        String
+  phoneNumber String
+  level       Int
+  approvals   Approval[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@unique([level, email, phoneNumber])
+}
+
+model OTP {
+  id        String   @id @default(uuid())
+  email     String
+  code      String
+  expiresAt DateTime
+}
+
+model GST {
+  gstNumber String  @unique
+  vendorId  String  @unique
+  vendor    Vendor  @relation("VendorGst", fields: [vendorId], references: [id], onDelete: Cascade)
+}
+
+model Approval {
+  id          String         @id @default(uuid())
+  vendor      Vendor         @relation(fields: [vendorId], references: [id])
+  vendorId    String
+  approver    Approver       @relation(fields: [approverId], references: [id])
+  approverId  String
+  level       Int
+  status      ApprovalStatus @default(PENDING)
+  comments    String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@unique([vendorId, level])
+}

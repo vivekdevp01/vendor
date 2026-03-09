@@ -1,0 +1,152 @@
+.animated-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem; /* 10px */
+  padding: 0.625rem 1.5rem; /* 10px 24px */
+  border: 0.25rem solid transparent; /* 4px */
+  background-color: inherit;
+  border-radius: 100px;
+  font-weight: 600;
+  color: black;
+  box-shadow: 0 0 0 2px black;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  font-size: 1rem; /* Default font size */
+}
+
+/* SVG Responsiveness */
+.animated-button svg {
+  position: absolute;
+  width: 1.5rem; /* 24px */
+  fill: black;
+  z-index: 9;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.animated-button .arr-1 {
+  right: 0.75rem; /* 12px */
+}
+
+.animated-button .arr-2 {
+  left: -25%;
+}
+
+/* Circle Animation */
+.animated-button .circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1.25rem; /* 20px */
+  height: 1.25rem; /* 20px */
+  background-color: #adff2f;
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Text */
+.animated-button .text {
+  position: relative;
+  z-index: 1;
+  transform: translateX(-0.75rem); /* -12px */
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Hover Effects */
+.animated-button:hover {
+  box-shadow: 0 0 0 12px transparent;
+  border-radius: 12px;
+}
+
+.animated-button:hover .arr-1 {
+  right: -30%;
+}
+
+.animated-button:hover .arr-2 {
+  left: 12px;
+}
+
+.animated-button:hover .text {
+  transform: translateX(12px);
+}
+
+.animated-button:hover svg {
+  fill: #212121;
+}
+
+.animated-button:active {
+  scale: 0.95;
+  box-shadow: 0 0 0 4px #adff2f;
+}
+
+.animated-button:hover .circle {
+  width: 32rem; /* 520px */
+  height: 14rem; /* 220px */
+  opacity: 1;
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .animated-button {
+    padding: 0.5rem 1rem; /* Smaller padding */
+    font-size: 0.875rem; /* 14px */
+    border: 0.1875rem solid transparent; /* 3px */
+    box-shadow: 0 0 0 1.5px black;
+  }
+
+  .animated-button svg {
+    width: 1.25rem; /* 20px */
+  }
+
+  .animated-button .arr-1 {
+    right: 0.5rem; /* 8px */
+  }
+
+  .animated-button .arr-2 {
+    left: -20%;
+  }
+
+  .animated-button .circle {
+    width: 1rem; /* 16px */
+    height: 1rem; /* 16px */
+  }
+
+  .animated-button:hover .circle {
+    width: 20rem; /* 320px */
+    height: 10rem; /* 160px */
+  }
+}
+
+@media (max-width: 480px) {
+  .animated-button {
+    padding: 0.375rem 0.75rem; /* Even smaller for very small screens */
+    font-size: 0.75rem; /* 12px */
+    border: 0.125rem solid transparent; /* 2px */
+    box-shadow: 0 0 0 1px black;
+  }
+
+  .animated-button svg {
+    width: 1rem; /* 16px */
+  }
+
+  .animated-button .arr-1 {
+    right: 0.375rem; /* 6px */
+  }
+
+  .animated-button .arr-2 {
+    left: -18%;
+  }
+
+  .animated-button .circle {
+    width: 0.875rem; /* 14px */
+    height: 0.875rem; /* 14px */
+  }
+
+  .animated-button:hover .circle {
+    width: 15rem; /* 240px */
+    height: 7rem; /* 112px */
+  }
+}
